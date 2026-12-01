@@ -175,16 +175,16 @@ function setImageZoomingActive(imageElement, active) {
 
 function whenImageReady(img, callback) {
   const done = () => callback();
-  const fail = () => done();
-  if (img.complete && img.naturalWidth) {
-    if (img.decode) img.decode().then(done).catch(fail);
+  const decode = () => {
+    if (img.naturalWidth && img.decode) img.decode().then(done, done);
     else done();
+  };
+  // A load that has already failed is complete too, and never fires load or error again
+  if (img.complete) {
+    decode();
   } else {
-    img.onload = () => {
-      if (img.decode) img.decode().then(done).catch(fail);
-      else done();
-    };
-    img.onerror = fail;
+    img.onload = decode;
+    img.onerror = done;
   }
 }
 

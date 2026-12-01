@@ -196,7 +196,7 @@ Appended to `document.body`. Single shared overlay for all sessions.
 |---|---|---|
 | `initialized` | Module | Prevents duplicate `init()` |
 | `preloadedImages` | Module | `Map` LRU cache, max 20 entries |
-| `storedScrollPosition` | Module | Used by scroll lock |
+| `storedScrollX`, `storedScrollY`, `storedBodyStyles` | Module | Used by scroll lock |
 | `touchState`, `zoomState` | Module | **Shared across sessions** — reset on navigation/close |
 | `currentIndex`, `isNavigating` | Per click handler closure | Scoped inside the click callback |
 | Session event handlers | Per open | Removed in `closeLightbox()` |
@@ -241,10 +241,12 @@ Uses the **fixed-body technique**:
 
 ```javascript
 document.body.style.position = 'fixed';
-document.body.style.top = `-${scrollY}px`;
+document.body.style.top = `${-scrollY}px`;
+document.body.style.left = `${-scrollX}px`;
+document.body.style.right = `${scrollX}px`;
 ```
 
-Restored on close with `window.scrollTo({ behavior: 'instant' })`. Avoid alternative approaches (e.g. `overflow: hidden` alone) — they break iOS scroll restoration.
+`left` and `right` are set instead of `width: 100%` so the body keeps its own width, margins and centering while it is fixed (a body with `margin: 0 auto` used to jump to the left edge). The offsets also keep a horizontally scrolled page where it was. The inline values these properties had before are saved and put back on close, then the position is restored with `window.scrollTo({ top, left, behavior: 'instant' })`. Avoid alternative approaches (e.g. `overflow: hidden` alone) — they break iOS scroll restoration.
 
 ---
 

@@ -70,26 +70,34 @@ function scheduleIdlePreload(fn) {
   }
 }
 
-// Store scroll position globally
-let storedScrollPosition = 0;
+// Scroll position and the body's own inline styles, restored on close
+const BODY_LOCK_PROPERTIES = ['position', 'top', 'left', 'right', 'overflowY'];
+let storedBodyStyles = [];
+let storedScrollX = 0;
+let storedScrollY = 0;
 
 function disableBodyScroll() {
-  storedScrollPosition = window.scrollY;
-  document.body.style.position = 'fixed';
-  document.body.style.top = `-${storedScrollPosition}px`;
-  document.body.style.width = '100%';
-  document.body.style.overflowY = 'scroll';
+  const style = document.body.style;
+  storedScrollX = window.scrollX;
+  storedScrollY = window.scrollY;
+  storedBodyStyles = BODY_LOCK_PROPERTIES.map((property) => style[property]);
+
+  style.position = 'fixed';
+  style.top = `${-storedScrollY}px`;
+  // left and right, not width: 100%, so the body keeps its own width, margins and centering
+  style.left = `${-storedScrollX}px`;
+  style.right = `${storedScrollX}px`;
+  style.overflowY = 'scroll';
 }
 
 function enableBodyScroll() {
-  document.body.style.position = '';
-  document.body.style.top = '';
-  document.body.style.width = '';
-  document.body.style.overflowY = '';
+  BODY_LOCK_PROPERTIES.forEach((property, i) => {
+    document.body.style[property] = storedBodyStyles[i];
+  });
 
   window.scrollTo({
-    top: storedScrollPosition,
-    left: 0,
+    top: storedScrollY,
+    left: storedScrollX,
     behavior: 'instant'
   });
 }

@@ -250,7 +250,7 @@ Restored on close with `window.scrollTo({ behavior: 'instant' })`. Avoid alterna
 
 ## 5. CSS Architecture
 
-File: `lite-light.css` — uses **native CSS nesting** (`&` syntax). Processed and minified by **LightningCSS** during Vite build (not PostCSS).
+File: `lite-light.css` — uses **native CSS nesting** (`&` syntax). Processed and minified by **LightningCSS** during Vite build (not PostCSS). `vite.config.js` passes it `targets` (`cssTargets`, the browser list from README). The targets are what make it flatten the nesting: with none set, the nested rules are shipped as written, and browsers older than Chrome 112, Safari 16.5 and Firefox 117 drop them, so the overlay never becomes visible. Keep `cssTargets` in step with the README list.
 
 ### Key classes
 

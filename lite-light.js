@@ -173,19 +173,29 @@ function setImageZoomingActive(imageElement, active) {
   if (overlay) overlay.classList.toggle('lite-light-gesture', active);
 }
 
-function whenImageReady(img, callback) {
-  const done = () => callback();
-  const fail = () => done();
+const MISSING_IMAGE_DELAY_MS = 1000;
+
+function whenImageReady(img, onSuccess, onFailure) {
+  const succeed = () => onSuccess();
+  const fail = () => onFailure();
+
   if (img.complete && img.naturalWidth) {
-    if (img.decode) img.decode().then(done).catch(fail);
-    else done();
-  } else {
-    img.onload = () => {
-      if (img.decode) img.decode().then(done).catch(fail);
-      else done();
-    };
-    img.onerror = fail;
+    if (img.decode) img.decode().then(succeed).catch(succeed);
+    else succeed();
+    return;
   }
+
+  // A cached failure is already complete and will not fire load or error again.
+  if (img.complete) {
+    fail();
+    return;
+  }
+
+  img.onload = () => {
+    if (img.decode) img.decode().then(succeed).catch(succeed);
+    else succeed();
+  };
+  img.onerror = fail;
 }
 
 function isApproximatelyOne(value) {
@@ -324,6 +334,7 @@ export function initLiteLight(options = {}) {
     let currentIndex = images.findIndex(img => img === trigger);
     if (currentIndex < 0) return;
     let isNavigating = false;
+    let session = 0;
     const canNavigate = images.length > 1;
 
     function syncNavigationControls() {
@@ -354,7 +365,28 @@ export function initLiteLight(options = {}) {
       waitTransition(lightboxImage, 'opacity', durationMs, callback);
     }
 
-    function navigateToImage(index) {
+    function skipMissingImage(direction, spinnerStartedAt, tried) {
+      const sessionAtFailure = session;
+      isNavigating = true;
+      setLoading(true);
+      const delay = Math.max(0, MISSING_IMAGE_DELAY_MS - (Date.now() - spinnerStartedAt));
+
+      setTimeout(() => {
+        if (sessionAtFailure !== session) return;
+        if (!lightbox.classList.contains('lite-light-active')) return;
+
+        isNavigating = false;
+        const nextIndex = (currentIndex + direction + images.length) % images.length;
+        if (!canNavigate || tried.has(nextIndex)) {
+          setLoading(false);
+          return;
+        }
+
+        navigateToImage(nextIndex, direction, tried);
+      }, delay);
+    }
+
+    function navigateToImage(index, direction = 1, tried = new Set()) {
       if (!canNavigate || isNavigating) return;
       isNavigating = true;
 
@@ -375,19 +407,30 @@ export function initLiteLight(options = {}) {
         fadeImage(1, fadeMs, finishNavigation);
       };
 
+      const showLoadedImage = () => {
+        lightboxImage.src = nextImageUrl;
+        lightboxImage.alt = images[currentIndex].alt || '';
+        resetZoom(lightboxImage);
+        setLoading(false);
+        fadeIn();
+      };
+
       const swapImage = () => {
-        const needsLoad = !(preloaded.complete && preloaded.naturalWidth);
-        if (needsLoad) setLoading(true);
-        whenImageReady(preloaded, () => {
-          lightboxImage.src = nextImageUrl;
-          lightboxImage.alt = images[currentIndex].alt || '';
-          resetZoom(lightboxImage);
-          if (needsLoad) setLoading(false);
-          fadeIn();
+        const spinnerStartedAt = Date.now();
+        const ready = preloaded.complete && preloaded.naturalWidth;
+        if (!ready) setLoading(true);
+        whenImageReady(preloaded, showLoadedImage, () => {
+          tried.add(currentIndex);
+          skipMissingImage(direction, spinnerStartedAt, tried);
         });
       };
 
       const fadeOut = () => fadeImage(0, fadeMs, swapImage);
+
+      if (tried.size > 0) {
+        swapImage();
+        return;
+      }
 
       if (!isApproximatelyOne(zoomState.scale)) {
         resetZoom(lightboxImage, true);
@@ -407,10 +450,10 @@ export function initLiteLight(options = {}) {
           closeLightbox();
           break;
         case 'prev':
-          navigateToImage(currentIndex - 1);
+          navigateToImage(currentIndex - 1, -1);
           break;
         case 'next':
-          navigateToImage(currentIndex + 1);
+          navigateToImage(currentIndex + 1, 1);
           break;
       }
     }
@@ -503,7 +546,10 @@ export function initLiteLight(options = {}) {
 
         if (Math.abs(swipeDistanceX) > Math.abs(swipeDistanceY) &&
             Math.abs(swipeDistanceX) > config.swipeThreshold) {
-          navigateToImage(swipeDistanceX > 0 ? currentIndex - 1 : currentIndex + 1);
+          navigateToImage(
+            swipeDistanceX > 0 ? currentIndex - 1 : currentIndex + 1,
+            swipeDistanceX > 0 ? -1 : 1
+          );
           e.stopPropagation();
         }
       }
@@ -592,6 +638,7 @@ export function initLiteLight(options = {}) {
     }
 
     function closeLightbox() {
+      session += 1;
       lightbox.classList.remove('lite-light-active', 'lite-light-loading', 'lite-light-single');
       prevButton.hidden = false;
       nextButton.hidden = false;
@@ -627,6 +674,7 @@ export function initLiteLight(options = {}) {
 
     scheduleIdlePreload(() => preloadAdjacentImages(currentIndex));
 
+    const spinnerStartedAt = Date.now();
     const needsLoad = !(preloadedCurrent.complete && preloadedCurrent.naturalWidth);
     if (needsLoad) setLoading(true);
     whenImageReady(preloadedCurrent, () => {
@@ -639,12 +687,15 @@ export function initLiteLight(options = {}) {
       void lightboxImage.offsetWidth;
       lightboxImage.style.opacity = '1';
       lightboxImage.classList.add('lite-light-entered');
-      if (needsLoad) setLoading(false);
+      setLoading(false);
 
       waitTransition(lightboxImage, 'opacity', fadeMs, () => {
         clearEntranceClasses();
         resetZoom(lightboxImage);
       });
+    }, () => {
+      lightboxImage.style.opacity = '0';
+      skipMissingImage(1, spinnerStartedAt, new Set([currentIndex]));
     });
 
     lightbox.addEventListener('touchstart', handleTouchStart, { passive: true });

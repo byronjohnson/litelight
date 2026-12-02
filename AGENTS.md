@@ -14,7 +14,7 @@
 
 **NPM package name:** `litelight-js` (not `lite-light`, not `@litelight/lightbox`)
 
-**Latest (1.4.0):** `data-lightbox-cover` leaves one thumbnail on the page. The other images in that gallery open only inside the lightbox. `data-lightbox-thumb` chooses the visible image; otherwise the first image stays. Full notes: [`docs/CHANGELOG.md`](./docs/CHANGELOG.md).
+**Latest (1.5.0):** a missing full-size image shows the spinner for one second, then the lightbox moves to the next image. Supported browsers are Chrome 112+, Edge 112+, Firefox 117+, and Safari 16.5+. Full notes: [`docs/CHANGELOG.md`](./docs/CHANGELOG.md).
 
 ## Correct installation
 

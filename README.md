@@ -250,6 +250,12 @@ init({ fadeAnimationDuration: 200 });
 
 See [docs/CHANGELOG.md](./docs/CHANGELOG.md) for the full history.
 
+### 1.5.0
+
+- A missing full-size image shows the spinner for one second, then the lightbox moves to the next image
+- Navigation no longer stays stuck when a full-size URL fails to load
+- Browser support is Chrome 112+, Edge 112+, Firefox 117+, and Safari 16.5+
+
 ### 1.4.0
 
 - Add `data-lightbox-cover` so a gallery can show one thumbnail on the page

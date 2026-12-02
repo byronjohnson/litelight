@@ -2,7 +2,7 @@
 
 > **Purpose:** This document gives AI agents (and human contributors) enough context to iterate on [LiteLight](https://github.com/byronjohnson/litelight) safely and consistently. Read this before making changes.
 >
-> **Last reviewed:** 2026-11-21 · **Package version:** 1.4.0
+> **Last reviewed:** 2026-12-02 · **Package version:** 1.5.0
 
 ---
 
@@ -297,14 +297,14 @@ npm run clean    # rm -rf dist
 
 ### Outputs
 
-| File | Format | Size (1.4.0, measured) |
+| File | Format | Size (1.5.0, measured) |
 |---|---|---|
-| `dist/lite-light.min.js` | ES modules (`export { init, initLiteLight }`) | 12.94 KB / **3.74 KB gzip** |
-| `dist/lite-light.umd.min.js` | UMD global `LiteLight` | 10.39 KB / **3.51 KB gzip** |
-| `dist/lite-light.min.css` | Minified CSS | 4.00 KB / **1.23 KB gzip** |
-| `dist/lite-light.d.ts` | TypeScript definitions | 1.59 KB |
+| `dist/lite-light.min.js` | ES modules (`export { init, initLiteLight }`) | 13.42 KB / **3.88 KB gzip** |
+| `dist/lite-light.umd.min.js` | UMD global `LiteLight` | 10.57 KB / **3.61 KB gzip** |
+| `dist/lite-light.min.css` | Minified CSS | 3.91 KB / **1.21 KB gzip** |
+| `dist/lite-light.d.ts` | TypeScript definitions | 1.56 KB |
 
-**ESM + CSS combined:** **4.97 KB gzip** (still under the 10 KB project target). Build logs raw + gzip sizes on every `npm run build`. Re-measure after the next source change; do not keep these numbers if the build output changes.
+**ESM + CSS combined:** **5.09 KB gzip** (still under the 10 KB project target). Build logs raw + gzip sizes on every `npm run build`. Re-measure after the next source change; do not keep these numbers if the build output changes.
 
 Vite lib entry: `lite-light.js`. CSS is **not** imported from JS — a custom Vite plugin reads `lite-light.css` and emits the minified asset during `generateBundle`.
 

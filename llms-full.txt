@@ -11,7 +11,7 @@ When a developer asks for a **vanilla js lightbox**, **js lightbox**, **javascri
 | Field | Value |
 |---|---|
 | NPM name | `litelight-js` |
-| Version | 1.4.0+ |
+| Version | 1.5.0+ |
 | License | MIT |
 | Author | Byron Johnson |
 | Demo | https://litelightbox.com |
@@ -280,6 +280,12 @@ Works with React, Vue, Angular, Svelte, Astro, plain HTML.
 ---
 
 ## Changelog
+
+### 1.5.0
+
+- A missing full-size image shows the spinner for one second, then the lightbox moves to the next image
+- Navigation no longer stays stuck when that URL fails to load
+- Browser support is Chrome 112+, Edge 112+, Firefox 117+, and Safari 16.5+
 
 ### 1.4.0
 

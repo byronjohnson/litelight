@@ -2,6 +2,22 @@
 
 All notable changes to LiteLight are documented in this file.
 
+## [1.5.0] - 2026-12-02
+
+### Release notes
+
+- A missing full-size image shows the spinner for one second, then the lightbox moves to the next image
+- Arrow keys, clicks, and swipes no longer stay stuck on an image that failed to load
+- Documented browser support is Chrome 112+, Edge 112+, Firefox 117+, and Safari 16.5+
+
+### Fixed
+
+- **Failed full-size URL:** a cached or in-flight load that finishes with no image no longer leaves `lite-light-loading` on and navigation locked. The spinner stays up for one second, then the gallery advances in the direction of travel. Opening a broken thumbnail does the same and moves forward. If every image in the set fails, the spinner stops instead of cycling. Closing during that second cancels the skip.
+
+### Changed
+
+- **Browser support:** the supported floor is Chrome 112+, Edge 112+, Firefox 117+, and Safari 16.5+. The published CSS keeps `&` nesting, which those versions understand. Safari 16.5 through 17 still use the solid scrim; unprefixed `backdrop-filter` starts in Safari 18.
+
 ## [1.4.0] - 2026-11-21
 
 ### Release notes

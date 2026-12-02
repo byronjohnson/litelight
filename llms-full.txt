@@ -351,7 +351,7 @@ Yes. Add `data-lightbox-cover` on the gallery wrapper or on each trigger. Add `d
 No (1.2.0+). While the lightbox is open, pinch/pan zooms only the lightbox image; the page behind stays put.
 
 **Browser support?**  
-Chrome 61+, Firefox 60+, Safari 10.1+, Edge 79+.
+Chrome 112+, Edge 112+, Firefox 117+, Safari 16.5+. Backdrop blur uses the solid scrim on Safari 16.5 through 17.
 
 ---
 

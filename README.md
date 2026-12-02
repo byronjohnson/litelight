@@ -271,9 +271,9 @@ See [docs/CHANGELOG.md](./docs/CHANGELOG.md) for the full history.
 
 ## Browser Support
 
-Chrome 61+, Firefox 60+, Safari 10.1+, Edge 79+
+Chrome 112+, Edge 112+, Firefox 117+, Safari 16.5+
 
-Backdrop blur and `scrollTo({ behavior: 'instant' })` degrade gracefully on older browsers.
+Backdrop blur uses the solid scrim on Safari 16.5 through 17. Unprefixed `backdrop-filter` starts in Safari 18.
 
 ## License
 

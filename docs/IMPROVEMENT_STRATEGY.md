@@ -220,7 +220,7 @@ Ship in small, independently verifiable PRs so regressions are easy to bisect.
 - [ ] An integrator stylesheet overriding `.lite-light` background still wins (custom props default, don't force)
 
 ### Cross-browser
-- Chrome 61+, Firefox 60+, Safari 10.1+, Edge 79+ (per stated support). Verify `backdrop-filter` gracefully falls back to the solid scrim.
+- Chrome 112+, Edge 112+, Firefox 117+, Safari 16.5+ (per stated support). Verify `backdrop-filter` falls back to the solid scrim on Safari before 18.
 
 ---
 

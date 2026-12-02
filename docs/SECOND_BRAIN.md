@@ -412,15 +412,16 @@ Agents should be aware of these documented inconsistencies:
 
 ## 10. Browser Support
 
-Target (from README): **Chrome 61+, Firefox 60+, Safari 10.1+, Edge 79+**
+Target (from README): **Chrome 112+, Edge 112+, Firefox 117+, Safari 16.5+**
 
-Features requiring modern APIs:
+Features the published build relies on:
 
 - ES modules
 - `requestAnimationFrame`
 - `Image.decode()` (graceful fallback exists)
-- CSS nesting (build-time only — LightningCSS flattens for output)
-- `behavior: 'instant'` in `scrollTo` (Safari 15.4+; verify fallback if supporting older Safari)
+- CSS nesting. LightningCSS minifies `lite-light.css` and keeps `&` in `dist/lite-light.min.css`. This floor is the set of browsers that understand that output. Chrome 112–119 and Safari 16.5–17.1 need the `&` form, which is what the build emits.
+- `behavior: 'instant'` in `scrollTo` (Safari 15.4+; included in this floor)
+- Unprefixed `backdrop-filter` for the blurred scrim (Safari 18+). Safari 16.5 through 17 keep the solid scrim via `@supports`.
 
 ---
 
@@ -453,7 +454,7 @@ Avoid:
 | Session-scoped listeners | Prevents listener leaks across open/close cycles |
 | LRU preload cache (20) | Balance memory vs. navigation smoothness |
 | Fixed-body scroll lock | Reliable on iOS vs. overflow:hidden |
-| CSS nesting in source | Author ergonomics; LightningCSS handles compatibility |
+| CSS nesting in source | Author ergonomics. LightningCSS minifies and keeps `&` nesting; the support floor is the browsers that understand that output |
 | Separate CSS file | Users may want styles without JS or vice versa; explicit `@import` |
 | UMD + ESM dual build | Support both bundlers and legacy global script tags |
 | Pinch zoom on mobile only (de facto) | Desktop uses buttons; touch handlers on overlay |

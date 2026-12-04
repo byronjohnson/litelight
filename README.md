@@ -6,7 +6,7 @@ A lightweight, elegant JavaScript lightbox for modern web applications. Zero dep
 
 ## Features
 
-- **Lightweight** — ~4 KB gzipped (JS + CSS combined), no dependencies
+- **Lightweight** — ~5.1 KB gzipped combined (3.9 KB JS + 1.2 KB CSS), zero dependencies
 - **Mobile-first** — Touch/swipe navigation, pinch-to-zoom
 - **Keyboard navigation** — Arrow keys and ESC support
 - **Smooth animations** — Opacity fades, scale-in entrance, backdrop blur
@@ -17,9 +17,12 @@ A lightweight, elegant JavaScript lightbox for modern web applications. Zero dep
 - **Separate galleries** — Opt in with `data-lightbox-group` so one image, or one set, does not cycle with the rest of the page
 - **Single thumbnail** — Opt in with `data-lightbox-cover` so a gallery shows one image on the page and the rest only inside the lightbox
 
-## Demo
+## Demo & Documentation
 
-See LiteLight in action: [https://litelightbox.com/](https://litelightbox.com/)
+- **Live Demo:** [https://litelightbox.com/](https://litelightbox.com/)
+- **API, Theming & Framework Docs:** [https://litelightbox.com/docs](https://litelightbox.com/docs)
+- **Comparison (vs Lightbox2, PhotoSwipe, GLightbox, FancyBox):** [https://litelightbox.com/compare](https://litelightbox.com/compare)
+- **FAQ:** [https://litelightbox.com/faq](https://litelightbox.com/faq)
 
 ## Quick Start
 
@@ -164,7 +167,7 @@ Download `lite-light.js` and `lite-light.css` from the [releases page](https://g
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="lite-light.css">
+    <link rel="stylesheet" href="https://unpkg.com/litelight-js@1.5.0/dist/lite-light.min.css">
 </head>
 <body>
     <img src="thumb1.jpg" data-lightbox="large1.jpg" alt="Image 1">
@@ -173,7 +176,7 @@ Download `lite-light.js` and `lite-light.css` from the [releases page](https://g
     <p><a href="large1.jpg" data-lightbox="large1.jpg">Open via text link</a></p>
 
     <script type="module">
-        import { init } from 'litelight-js';
+        import { init } from 'https://unpkg.com/litelight-js@1.5.0/dist/lite-light.min.js';
         init({ imageSelector: 'img[data-lightbox], a[data-lightbox]' });
     </script>
 </body>

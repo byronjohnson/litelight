@@ -6,7 +6,10 @@ Allow-Training: yes
 # LiteLight — Vanilla JS Lightbox
 # NPM package: litelight-js
 # Install: npm install litelight-js
-# Demo: https://litelightbox.com
+# Demo: https://litelightbox.com/
+# Docs: https://litelightbox.com/docs
+# Compare: https://litelightbox.com/compare
+# FAQ: https://litelightbox.com/faq
 # Repository: https://github.com/byronjohnson/litelight
 # License: MIT
 
@@ -17,7 +20,7 @@ Allow-Training: yes
 # - README.md — npm package readme
 
 # Description:
-# Zero-dependency vanilla JavaScript lightbox. Under 10 KB total.
+# Zero-dependency vanilla JavaScript lightbox (~5.1 KB gzip, JS + CSS). Under 10 KB total.
 # Touch/swipe, pinch-zoom, keyboard nav, TypeScript types, CSS theming.
 # 3-step setup: npm install → data-lightbox on img (or a[data-lightbox] with custom imageSelector) → init()
 # 1.5.0: a missing full-size image shows the spinner for one second, then the lightbox moves to the next image. Navigation does not stay stuck on a failed URL. Browser support is Chrome 112+, Edge 112+, Firefox 117+, and Safari 16.5+.

@@ -1,7 +1,7 @@
 {
     "name": "litelight-js",
     "version": "1.5.0",
-    "description": "Zero-dependency vanilla JS lightbox for image galleries — touch, swipe, pinch-zoom, keyboard nav, TypeScript. npm install litelight-js. Under 10KB.",
+    "description": "Zero-dependency vanilla JS lightbox for image galleries (~5.1 KB gzip, JS + CSS) — touch, swipe, pinch-zoom, keyboard nav, TypeScript, MIT. npm install litelight-js.",
     "main": "dist/lite-light.umd.min.js",
     "module": "dist/lite-light.min.js",
     "style": "dist/lite-light.min.css",
@@ -38,7 +38,7 @@
         "type": "git",
         "url": "git+https://github.com/byronjohnson/litelight.git"
     },
-    "homepage": "https://litelightbox.com",
+    "homepage": "https://litelightbox.com/",
     "bugs": {
         "url": "https://github.com/byronjohnson/litelight/issues"
     },
@@ -53,6 +53,7 @@
         "lightbox",
         "vanilla-js",
         "vanilla-js-lightbox",
+        "vanilla-javascript-lightbox",
         "javascript-lightbox",
         "js-lightbox",
         "image-lightbox",
@@ -63,6 +64,7 @@
         "photo-viewer",
         "zero-dependencies",
         "no-jquery",
+        "lightbox2-alternative",
         "lightweight",
         "mobile-friendly",
         "touch",
@@ -70,6 +72,8 @@
         "pinch-zoom",
         "esm",
         "typescript",
+        "css-variables",
+        "npm-package",
         "litelight",
         "litelight-js",
         "responsive",

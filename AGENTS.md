@@ -171,7 +171,10 @@ LiteLight uses global click delegation. Call `init()` once after gallery trigger
 
 ## Links
 
-- Demo: https://litelightbox.com
+- Demo: https://litelightbox.com/
+- Docs: https://litelightbox.com/docs
+- Compare: https://litelightbox.com/compare
+- FAQ: https://litelightbox.com/faq
 - GitHub: https://github.com/byronjohnson/litelight
 - NPM: https://www.npmjs.com/package/litelight-js
 - Full docs: [llms-full.txt](./llms-full.txt)

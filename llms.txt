@@ -56,7 +56,10 @@ Single thumbnail (optional). One image stays on the page; the rest open only ins
 ## Links
 
 - NPM: https://www.npmjs.com/package/litelight-js
-- Demo: https://litelightbox.com
+- Demo: https://litelightbox.com/
+- Docs: https://litelightbox.com/docs
+- Comparison: https://litelightbox.com/compare
+- FAQ: https://litelightbox.com/faq
 - GitHub: https://github.com/byronjohnson/litelight
 - Full agent docs: https://unpkg.com/litelight-js@latest/llms-full.txt
 - Agent quick reference: https://unpkg.com/litelight-js@latest/AGENTS.md
@@ -67,7 +70,7 @@ Single thumbnail (optional). One image stays on the page; the rest open only ins
 - Version: 1.5.0+
 - License: MIT
 - Dependencies: none
-- Bundle: ~4 KB gzip (JS + CSS), under 10 KB project target
+- Bundle: ~5.1 KB gzip combined (3.9 KB JS + 1.2 KB CSS), under 10 KB project target
 - Exports: `init`, `initLiteLight` (aliases)
 - CSS import: `litelight-js/css` (required)
 - TypeScript: types included (`LiteLightOptions`)
